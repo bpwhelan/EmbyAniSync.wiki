@@ -10,6 +10,8 @@ sudo nano /etc/systemd/system/embyanisync.service
 Paste the contents of the following into the new file
 replacing the `/opt/EmbyAniSync/` and `#USER#` with the correct ones for your install
 
+### Without Venv
+
 ```bash
 [Unit]
 Description=EmbyAniSync
@@ -19,6 +21,23 @@ Type=idle
 Restart=on-failure
 User=#USER#
 ExecStart=/bin/bash -c 'cd /opt/EmbyAniSync/ && python3 EmbyAniSync.py'
+[Install]
+WantedBy=multi-user.target
+```
+
+### With Venv
+
+```bash
+[Unit]
+Description=EmbyAniSync
+After=multi-user.target
+[Service]
+Type=idle
+Restart=on-failure
+User=#USER#
+WorkingDirectory=/opt/EmbyAniSync
+ExecStart=/bin/bash -c 'source /opt/EmbyAniSync/venv/bin/activate && python3 EmbyAniSync.py'
+Environment="PATH=/opt/EmbyAniSync/venv/bin:/usr/bin:/bin"
 [Install]
 WantedBy=multi-user.target
 ```
